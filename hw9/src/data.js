@@ -3,22 +3,26 @@ export const data = {
         {
             id: 1,
             title: 'Post 1',
-            text: 'abracadabra'
+            text: 'abracadabra',
+            comments: 0
         },
         {
             id: 2,
             title: 'Post 2',
-            text: 'abracadabra'
+            text: 'abracadabra',
+            comments: 0
         },
         {
             id: 3,
             title: 'Post 3',
-            text: 'abracadabra'
+            text: 'abracadabra',
+            comments: 0
         },
         {
             id: 4,
             title: 'Post 4',
-            text: 'abracadabra'
+            text: 'abracadabra',
+            comments: 0
         },
     ],
     users: [

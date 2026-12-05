@@ -1,10 +1,10 @@
 import React, {useMemo} from 'react';
 import Aside from "./Aside/Aside";
 
-const Middle = ({posts, page}) => {
+const Middle = ({posts, page, setPage}) => {
 
     const aside = useMemo(() => {
-        return (<Aside posts={posts}/>)
+        return (<Aside posts={posts} setPage={setPage}/>)
     }, [posts])
 
     return (

@@ -11,12 +11,13 @@ const WritePost = ({setPage, createPost}) => {
         const title = titleInputRef.current.value
         const text = textInputRef.current.value
         if (title.trim().length === 0 || text.trim().length === 0) {
-            setError('Title or text can not be empty')
+            setError('Title or text cannot be empty')
             return
         }
         createPost({
             title: title,
-            text: text
+            text: text,
+            comments: 0
         })
         setPage('index')
     }
