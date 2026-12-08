@@ -1,6 +1,3 @@
-import React, {useCallback, useRef, useState} from 'react';
-import Section from "../../Aside/Section/Section";
-
 const Users = ({users}) => {
     return (
         <div className="users datatable">
@@ -15,7 +12,7 @@ const Users = ({users}) => {
                 </thead>
                 <tbody>
                     {users.map((user) =>
-                            <tr>
+                            <tr key={user.id}>
                                 <td>{user.id}</td>
                                 <td>{user.login}</td>
                                 <td>{user.name}</td>

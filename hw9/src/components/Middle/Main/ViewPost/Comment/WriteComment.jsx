@@ -1,24 +1,27 @@
-import React, {useRef, useState} from 'react';
-import post from "../../Post/Post";
+import React, {useState, useEffect} from 'react';
 
 const WriteComment = ({user, writeComment, post}) => {
 
-    const textInputRef = useRef(null)
+    const [text, setText] = useState('')
     const [error, setError] = useState('')
+
+    useEffect(() => {
+        setText('')
+        setError('')
+    }, [post.id])
 
     const handleSubmit = (event) => {
         event.preventDefault()
-        const text = textInputRef.current.value
         if (text.trim().length === 0) {
             setError('Text cannot be empty')
             return
         }
-        textInputRef.current.value = ""
         writeComment({
             user: user,
             text: text,
             postId: post.id
         })
+        setText("")
     }
 
     return (
@@ -35,8 +38,11 @@ const WriteComment = ({user, writeComment, post}) => {
                             <textarea
                                 id="text"
                                 name="text"
-                                ref={textInputRef}
-                                onChange={() => setError(null)}
+                                value={text}
+                                onChange={(e) => {
+                                    setText(e.target.value)
+                                    setError('')
+                                }}
                             />
                         </div>
                     </div>

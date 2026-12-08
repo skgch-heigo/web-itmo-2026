@@ -6,7 +6,7 @@ const Index = ({posts, setPage}) => {
     const sortedPosts = useMemo(() => {
         if (!posts)
             return []
-        return posts.sort((a, b) => b.id - a.id)
+        return [...posts].sort((a, b) => b.id - a.id)
     }, [posts])
 
     return (

@@ -1,4 +1,4 @@
-import React, {useCallback, useRef, useState} from 'react';
+import React, {useRef, useState} from 'react';
 
 const Register = ({users, setUser, setPage, registerUser}) => {
 
@@ -9,34 +9,35 @@ const Register = ({users, setUser, setPage, registerUser}) => {
     const [error, setError] = useState(null)
 
 
-    const onEnter = useCallback(() => {
+    const onEnter = () => {
         const login = loginInputRef.current.value
+        const loginTrim = login.trim()
         const password = passwordInputRef.current.value
         const passwordRepeat = passwordRepeatInputRef.current.value
         const name = nameInputRef.current.value
 
-        if (login.trim().length === 0 || password.trim().length === 0 || name.trim().length === 0) {
+        if (loginTrim.length === 0 || password.trim().length === 0 || name.trim().length === 0) {
             setError('Password, login or name could not be empty')
 
-        } else if (users.find((user) => user.login === login)){
+        } else if (users.find((user) => user.login === loginTrim)){
             setError("Login is already used")
         } else if (password !== passwordRepeat){
             setError("Passwords don't match")
-        } else if (login.trim().length < 3 || login.trim().length > 16) {
+        } else if (loginTrim.length < 3 || loginTrim.length > 16) {
             setError("Login should be at least 3 characters long and no longer than 16")
-        } else if (!/^[a-z]+$/.test(login.trim())) {
+        } else if (!/^[a-z]+$/.test(loginTrim)) {
             setError("Login should only consist of Latin lowercase letters")
         } else if (name.trim().length > 32) {
             setError("Name should be no longer than 32")
         } else {
             registerUser({
-                login: login.trim(),
+                login: loginTrim,
                 password: password.trim(),
                 name: name.trim()
             })
             setPage('index')
         }
-    }, [])
+    }
 
     return (
         <div className="register form-box">
@@ -66,7 +67,6 @@ const Register = ({users, setUser, setPage, registerUser}) => {
                         </div>
                         <div className="value">
                             <input
-                                autoFocus
                                 name="name"
                                 ref={nameInputRef}
                                 onChange={() => setError(null)}
