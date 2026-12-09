@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useCallback, useRef, useState} from 'react';
 
 const Register = ({users, setUser, setPage, registerUser}) => {
 
@@ -9,7 +9,7 @@ const Register = ({users, setUser, setPage, registerUser}) => {
     const [error, setError] = useState(null)
 
 
-    const onEnter = () => {
+    const onEnter = useCallback(() => {
         const login = loginInputRef.current.value
         const loginTrim = login.trim()
         const password = passwordInputRef.current.value
@@ -37,7 +37,7 @@ const Register = ({users, setUser, setPage, registerUser}) => {
             })
             setPage('index')
         }
-    }
+    }, [users, setPage, registerUser])
 
     return (
         <div className="register form-box">
