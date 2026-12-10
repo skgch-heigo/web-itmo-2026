@@ -11,7 +11,7 @@ const EnterOrRegister = ({login, setLogin}) => {
                 ?
                 <>
                     {login}
-                    <a href="#" onClick={(event) => {
+                    <a href="/" onClick={(event) => {
                         setLogin(null)
                         localStorage.removeItem("jwt")
                         event.preventDefault()
@@ -21,11 +21,14 @@ const EnterOrRegister = ({login, setLogin}) => {
                 </>
                 :
                 <>
-                    <a href="#" onClick={(event) => {
-                        router("enter")
+                    <a href="/enter" onClick={(event) => {
+                        router("/enter")
                         event.preventDefault()
                     }}>Enter</a>
-                    <a href="#">Register</a>
+                    <a href="/register" onClick={(event) => {
+                        router("/register")
+                        event.preventDefault()
+                    }}>Register</a>
                 </>
             }
         </div>

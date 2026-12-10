@@ -38,7 +38,7 @@ const Enter = ({ setLogin}) => {
             setError(error.response.data)
         })
 
-    }, [])
+    }, [setLogin, router])
 
     return (
         <div className="enter form-box">

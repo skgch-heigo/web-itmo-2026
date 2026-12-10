@@ -9,16 +9,20 @@ const Navigation = ({login}) => {
         <nav>
             <ul>
                 <li>
-                    <a href="" onClick={(event) => {
+                    <a href="/" onClick={(event) => {
                         event.preventDefault()
                         router("/")
                     }}>Home</a>
                 </li>
-                <li><a href="">Users</a></li>
+                <li><a href="/users" onClick={(event) => {
+                    event.preventDefault()
+                    router("/users")
+                }}>Users</a></li>
                 {login
                     ?
                     <li>
-                        <a href="" onClick={(event)=>{
+                        <a href="/writePost" onClick={(event)=>{
+                            router("/writePost")
                             event.preventDefault()
                         }}>
                             Write Post
@@ -26,7 +30,6 @@ const Navigation = ({login}) => {
                     </li>
                     : null
                 }
-                <li><a href="">Posts</a></li>
             </ul>
         </nav>
     );

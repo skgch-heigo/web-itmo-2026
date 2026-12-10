@@ -1,24 +1,32 @@
 import React, {useRef, useState} from 'react';
+import axios from "axios";
+import {useNavigate} from "react-router-dom";
 
-const WritePost = ({setPage, createPost}) => {
+const WritePost = ({fetchPosts}) => {
 
     const titleInputRef = useRef(null)
     const textInputRef = useRef(null)
     const [error, setError] = useState('')
 
+    const router = useNavigate()
+
     const handleSubmit = (event) => {
         event.preventDefault()
-        const title = titleInputRef.current.value
-        const text = textInputRef.current.value
-        if (title.trim().length === 0 || text.trim().length === 0) {
+        const title = titleInputRef.current.value.trim()
+        const text = textInputRef.current.value.trim()
+        if (title.length === 0 || text.length === 0) {
             setError('Title or text can not be empty')
             return
         }
-        createPost({
-            title: title,
-            text: text
+        axios.post("/api/posts",
+            {title: title, text: text}, {headers:
+                    {Authorization: `Bearer ${localStorage.getItem('jwt')}`}
+            }).then((response)=>{
+                    fetchPosts();
+                    router("/");
+        }).catch((error)=>{
+            setError(error.response.data)
         })
-        setPage('index')
     }
 
     return (

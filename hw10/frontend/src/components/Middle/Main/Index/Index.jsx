@@ -1,17 +1,21 @@
-import React from 'react';
+import React, {useMemo} from 'react';
+import Post from "../Post/Post";
 
-const Index = () => {
+const Index = ({posts}) => {
+
+    const sortedPosts = useMemo(() => {
+        if (!posts)
+            return []
+        return [...posts].sort((a, b) => new Date(b.creationTime) - new Date(a.creationTime))
+    }, [posts])
+
     return (
         <div>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium adipisci asperiores culpa
-            cupiditate deserunt eaque esse eum explicabo molestiae nam nemo nisi, nostrum numquam, pariatur quae
-            quia quod sed vel veritatis voluptates. Aliquam distinctio facere illo laborum libero natus odio officia
-            officiis placeat, provident recusandae rem reprehenderit saepe tempore totam vero, voluptatibus? A ad
-            autem deleniti dignissimos ea error ex, inventore ipsum molestias omnis quae quam quo, repellat,
-            reprehenderit tenetur? A amet aperiam assumenda aut autem, delectus dicta eaque earum explicabo fugit in
-            iusto nulla quas quis quos ratione, rem saepe temporibus ut vitae. Dicta fugit libero maxime quas qui.
+            {sortedPosts.map((post) =>
+                <Post post={post} key={post.id} shortened={true}/>
+            )}
         </div>
-    )
+    );
 };
 
 export default Index;

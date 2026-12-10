@@ -3,6 +3,8 @@ package ru.itmo.wp.service;
 import org.springframework.stereotype.Service;
 import ru.itmo.wp.domain.Post;
 import ru.itmo.wp.domain.User;
+import ru.itmo.wp.exception.ValidationException;
+import ru.itmo.wp.form.PostCredentials;
 import ru.itmo.wp.form.UserCredentials;
 import ru.itmo.wp.repository.UserRepository;
 
@@ -44,7 +46,10 @@ public class UserService {
         return userRepository.findAllByOrderByIdDesc();
     }
 
-    public void writePost(User user, Post post) {
+    public void writePost(User user, PostCredentials postCredentials) {
+        Post post = new Post();
+        post.setText(postCredentials.getText());
+        post.setTitle(postCredentials.getTitle());
         user.addPost(post);
         post.setUser(user);
         userRepository.save(user);

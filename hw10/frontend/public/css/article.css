@@ -19,6 +19,7 @@ main article .body {
     border-left: 4px solid var(--border-color);
     padding-left: 0.75rem;
     font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    white-space: pre-wrap;
 }
 
 main article .body p:last-child {
@@ -34,7 +35,7 @@ main article .attachment li {
     list-style: none;
     padding: 0.25rem 20px;
     margin: 0;
-    background: url("../img/paperclip-16x16.png") 0 2px no-repeat;
+    background: url("../../src/assets/img/paperclip-16x16.png") 0 2px no-repeat;
     font-size: 0.75rem;
     color: #888;
 }

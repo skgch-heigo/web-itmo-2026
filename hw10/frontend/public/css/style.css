@@ -115,6 +115,7 @@ aside section .header:before {
 
 aside section .body {
     padding: 1rem;
+    white-space: pre-wrap;
 }
 
 aside section .footer {
